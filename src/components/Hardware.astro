@@ -1,0 +1,40 @@
+---
+import { products } from '../data/content';
+import Turntable from './Turntable.astro';
+import Icon from './Icon.astro';
+---
+<section class="section_hardware is-inverse">
+  <div class="padding-global padding-section-large">
+    <div class="container-large">
+      <div class="hardware_header" data-reveal>
+        <p class="eyebrow">Hardware</p>
+        <h2 class="heading-style-h2 max-width-medium">Three products. One system.</h2>
+        <p class="text-color-inverse-secondary max-width-medium">Battery, controller and containerised plant, designed to work together and report to the same software.</p>
+      </div>
+      <div class="hardware_grid">
+        {products.map((p) => (
+          <a href={`/products#${p.id}`} class="hardware_item" data-reveal>
+            <Turntable name={p.tt} alt={`${p.name} rotating`} />
+            <div class="hardware_meta">
+              <div><h3 class="heading-style-h5">{p.name}</h3><p class="text-size-small text-color-inverse-secondary">{p.kind}</p></div>
+              <Icon name="arrow-up-right" />
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .hardware_header { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 3.5rem; }
+  .hardware_grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.5rem; }
+  .hardware_item { display: flex; flex-direction: column; gap: 1.25rem; text-decoration: none; transition: transform var(--dur-hover-out) var(--ease); }
+  .hardware_item:active { transform: scale(0.985); }
+  .hardware_item .heading-style-h5 { transition: color var(--dur-hover-out) ease; }
+  .hardware_item :global(.turntable_component) { background: var(--color-navy-2); }
+  .hardware_meta { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  @media (hover: hover) and (pointer: fine) {
+    .hardware_item:hover { transform: translateY(-2px); transition-duration: 180ms; }
+    .hardware_item:hover .heading-style-h5 { color: var(--color-amber); transition-duration: var(--dur-hover-in); }
+  }
+</style>

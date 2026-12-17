@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import ConsoleCard from '../components/ConsoleCard.astro';
+import LoopVideo from '../components/LoopVideo.astro';
+const feats = [
+  ['layout-dashboard', 'Fleet view', 'Every site on one map, with live status and the readings that matter.'],
+  ['bell', 'Alerts', 'Faults and unusual readings go to your team and to Eano engineers at the same time.'],
+  ['chart-line', 'Reports', 'Monthly output, savings and uptime, ready to share with owners and lenders.'],
+  ['smartphone', 'Mobile app', 'Homeowners and site managers see their own system from their phone.'],
+  ['users', 'Roles', 'Give operators, investors and technicians the access each one needs.'],
+  ['shield-check', 'Remote control', 'Change operating modes and update firmware without a site visit.'],
+];
+---
+<Layout title="Eano Console | Eano" current="Platform">
+  <section class="section_platform-hero is-inverse">
+    <LoopVideo name="loop-macro" eager />
+    <div class="platform-hero_shade"></div>
+    <div class="padding-global platform-hero_inner">
+      <div class="container-large platform-hero_layout">
+        <div class="platform-hero_text">
+          <p class="eyebrow">Platform</p>
+          <h1 class="heading-style-h1">Eano Console.</h1>
+          <p class="text-size-large text-color-inverse-secondary max-width-small">The software every Eano system reports to. One screen for owners, operators and our engineers.</p>
+          <div class="button-group"><a href="/company#contact" class="button is-accent">Book a demo<Icon name="arrow-right" /></a></div>
+        </div>
+        <ConsoleCard />
+      </div>
+    </div>
+  </section>
+  <section class="padding-global padding-section-large">
+    <div class="container-large">
+      <div class="platform_header" data-reveal>
+        <p class="eyebrow">What it does</p>
+        <h2 class="heading-style-h2 max-width-medium">Built for the people who answer the phone when the power drops.</h2>
+      </div>
+      <div class="platform_grid">
+        {feats.map(([ic, t, d]) => (
+          <div class="platform_card" data-reveal><Icon name={ic} class="icon-1x1-medium" /><h3 class="heading-style-h5">{t}</h3><p class="text-size-small text-color-secondary">{d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+<style>
+  .section_platform-hero { position: relative; overflow: hidden; }
+  .platform-hero_shade { position: absolute; inset: 0; background: linear-gradient(90deg, var(--color-navy) 0%, rgba(11, 27, 46, 0.8) 45%, rgba(11, 27, 46, 0.25) 100%); }
+  .platform-hero_inner { position: relative; }
+  .platform-hero_layout { padding: 9rem 0 7rem; display: flex; justify-content: space-between; align-items: center; gap: 3.5rem; flex-wrap: wrap; }
+  .platform-hero_text { flex: 1 1 26rem; display: flex; flex-direction: column; gap: 1.75rem; }
+  .platform_header { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 3.5rem; }
+  .platform_grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; }
+  .platform_card { background: var(--color-paper); border: 1px solid var(--color-sand); border-radius: var(--radius-medium); padding: 1.75rem; display: flex; flex-direction: column; gap: 1rem; }
+  .platform_card :global(svg) { color: var(--color-amber-ink); }
+</style>

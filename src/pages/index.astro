@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HomeHero from '../components/HomeHero.astro';
+import HeroStory from '../components/HeroStory.astro';
+import { HERO_VERSION } from '../data/site';
+import Statements from '../components/Statements.astro';
+import ProductIndex from '../components/ProductIndex.astro';
+import SegmentSlider from '../components/SegmentSlider.astro';
+import WorkCarousel from '../components/WorkCarousel.astro';
+import Hardware from '../components/Hardware.astro';
+import Commitment from '../components/Commitment.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<Layout title="Eano | Solar, storage and mini grids">
+  {HERO_VERSION === 'v2' ? <HeroStory /> : <HomeHero />}
+  <Statements />
+  <ProductIndex />
+  <SegmentSlider />
+  <WorkCarousel />
+  <Hardware />
+  <Commitment />
+  <CtaBand />
+</Layout>

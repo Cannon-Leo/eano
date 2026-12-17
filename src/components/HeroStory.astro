@@ -1,0 +1,174 @@
+---
+// v2 hero: full bleed scene, then a scroll driven flight through 3D EANO letters, the clean wordmark, an amber stamp, and the Cell rising into the page.
+import LoopVideo from './LoopVideo.astro';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+const FRAMES = 60;
+---
+<section class="section_hero-story" data-story data-frames={FRAMES}>
+  <div class="hero-story_stage">
+    <div class="hero-story_scene" data-story-scene>
+      <LoopVideo name="loop-hero" eager />
+      <div class="hero-story_shade"></div>
+    </div>
+    <canvas class="hero-story_canvas" data-story-canvas aria-hidden="true"></canvas>
+
+    <div class="hero-story_ui" data-story-ui>
+      <p class="hero-story_vertical" aria-hidden="true">Solar, storage and mini grids, designed, built and run by one engineering team.</p>
+      <div class="padding-global hero-story_bottom">
+        <div class="container-large hero-story_row">
+          <div class="hero-story_text">
+            <h1 class="heading-style-h1 text-color-inverse">Power that stays on.</h1>
+            <p class="text-size-large hero-story_sub">Solar, storage and mini grids, designed, built and run by one engineering team.</p>
+          </div>
+          <form class="hero-story_finder" action="/solutions" role="search">
+            <label for="hero-find" class="sr-only">What do you need to power?</label>
+            <input id="hero-find" name="q" type="search" placeholder="What do you need to power?" class="hero-story_input" />
+            <button type="submit" class="hero-story_submit" aria-label="Find a solution"><Icon name="search" /></button>
+          </form>
+          <figure class="hero-story_monitor" aria-hidden="true">
+            <div class="hero-story_screen"><LoopVideo name="tt-cell" /></div>
+            <figcaption class="hero-story_monitor-label"><span class="hero-story_dot"></span>Eano Cell</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="hero-story_corner" aria-hidden="true">Helsinki<br />Tampere<br />Oulu</p>
+    </div>
+
+    <div class="hero-story_mark" data-story-mark aria-hidden="true">
+      <div class="hero-story_logo" data-story-logo><Logo variant="cream" height={120} class="hero-story_svg" /></div>
+      <span class="hero-story_stamp" data-story-stamp>stays on</span>
+    </div>
+
+    <div class="hero-story_stripes" data-story-stripes aria-hidden="true"><span></span><span></span><span></span></div>
+    <img class="hero-story_cell" data-story-cell src="/media/tt-cell.jpg" alt="" aria-hidden="true" />
+
+    <div class="hero-story_rail" aria-hidden="true">{Array.from({ length: 5 }).map(() => <span></span>)}</div>
+  </div>
+</section>
+
+<style>
+  .section_hero-story { position: relative; height: 420svh; background: var(--color-navy); }
+  .hero-story_stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .hero-story_scene, .hero-story_canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-story_scene { will-change: transform; }
+  .hero-story_shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,27,46,0.35) 0%, rgba(11,27,46,0) 30%, rgba(11,27,46,0) 50%, rgba(11,27,46,0.75) 100%); }
+  .hero-story_canvas { opacity: 0; object-fit: cover; }
+
+  .hero-story_ui { position: absolute; inset: 0; color: var(--color-cream); }
+  .hero-story_vertical { position: absolute; top: 6.5rem; right: clamp(1.25rem, 4vw, 3.5rem); writing-mode: vertical-rl; height: 15rem; font-size: 0.9375rem; line-height: 1.9; letter-spacing: 0.04em; color: rgba(243,239,230,0.9); }
+  .hero-story_bottom { position: absolute; inset: auto 0 0 0; }
+  .hero-story_row { display: flex; align-items: flex-end; gap: 2rem 3rem; }
+  .hero-story_text, .hero-story_finder, .hero-story_monitor { margin-bottom: 8rem; }
+  .hero-story_text { display: flex; flex-direction: column; gap: 1.5rem; max-width: 40rem; }
+  .hero-story_sub { color: #d8dde3; max-width: 36ch; }
+  .hero-story_finder { display: flex; align-items: center; width: min(100%, 22rem); flex-shrink: 0; background: rgba(243,239,230,0.14); backdrop-filter: blur(14px); border: 1px solid rgba(243,239,230,0.25); border-radius: var(--radius-small); transition: border-color var(--dur-hover-out) ease; }
+  .hero-story_finder:focus-within { border-color: rgba(243,239,230,0.6); }
+  .hero-story_input { flex: 1; min-width: 0; height: 3.25rem; padding: 0 1rem; background: transparent; border: 0; color: var(--color-cream); font: inherit; font-size: 0.875rem; }
+  .hero-story_input::placeholder { color: #c9d0d8; }
+  .hero-story_submit { width: 3.25rem; height: 3.25rem; display: grid; place-items: center; background: transparent; border: 0; color: var(--color-cream); cursor: pointer; transition: transform var(--dur-press) var(--ease); }
+  .hero-story_submit:active { transform: scale(0.97); }
+
+  /* small screen object in the corner, like the reference's little TV */
+  .hero-story_monitor { margin-left: auto; width: 9.5rem; flex-shrink: 0; padding: 0.5rem 0.5rem 0.375rem; background: var(--color-navy-2); border: 1px solid var(--color-line-dark); border-radius: 0.875rem; box-shadow: 0 12px 30px rgba(0,0,0,0.35); transform: rotate(-3deg); }
+  .hero-story_screen { aspect-ratio: 4 / 3; border-radius: 0.5rem; overflow: hidden; background: #000; }
+  .hero-story_screen :global(video) { width: 100%; height: 100%; object-fit: cover; }
+  .hero-story_monitor-label { display: flex; align-items: center; gap: 0.375rem; padding-top: 0.375rem; font-size: 0.6875rem; color: var(--color-mist); }
+  .hero-story_dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-amber); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.3; } }
+  .hero-story_corner { position: absolute; left: clamp(1.25rem, 4vw, 3.5rem); bottom: 1.5rem; font-size: 0.6875rem; line-height: 1.4; color: rgba(243,239,230,0.6); }
+
+  .hero-story_mark { position: absolute; inset: 0; display: grid; place-items: center; background: #050c16; opacity: 0; pointer-events: none; }
+  .hero-story_logo { will-change: transform, filter; }
+  .hero-story_logo :global(.hero-story_svg) { width: min(70vw, 52rem); height: auto; }
+  .hero-story_stamp { position: absolute; left: 50%; top: 64%; padding: 0.5rem 1.375rem 0.625rem; border-radius: 999px; background: var(--color-amber); color: var(--color-navy); font-family: 'Poppins', sans-serif; font-weight: 500; font-size: clamp(1.5rem, 3.6vw, 3rem); line-height: 1; letter-spacing: -0.02em; box-shadow: 0 10px 0 var(--color-amber-ink); transform: translate(-10%, 0) rotate(-7deg) scale(0); }
+
+  .hero-story_stripes { position: absolute; left: 0; right: 0; bottom: 0; display: grid; transform: translateY(100%); }
+  .hero-story_stripes span { height: 1.25rem; }
+  .hero-story_stripes span:nth-child(1) { background: var(--color-amber); }
+  .hero-story_stripes span:nth-child(2) { background: var(--color-amber-ink); }
+  .hero-story_stripes span:nth-child(3) { background: var(--color-cream); height: 18svh; }
+  .hero-story_cell { position: absolute; left: 50%; bottom: 0; width: min(46vw, 26rem); transform: translate(-50%, 110%); border-radius: 1rem; }
+
+  .hero-story_rail { position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); display: grid; gap: 0.5rem; }
+  .hero-story_rail span { width: 3px; height: 1.5rem; border-radius: 2px; background: rgba(243,239,230,0.3); transition: background-color 200ms ease; }
+  .hero-story_rail span.is-on { background: var(--color-amber); }
+
+  @media (max-width: 991px) { .hero-story_monitor { display: none; } }
+  @media (max-width: 900px) {
+    .hero-story_row { flex-direction: column; align-items: flex-start; }
+    .hero-story_text { margin-bottom: 0; }
+    .hero-story_finder { margin-bottom: 4rem; width: 100%; }
+    .hero-story_vertical { height: 11rem; font-size: 0.8125rem; top: 5.5rem; }
+  }
+  @media (max-width: 479px) { .hero-story_vertical { display: none; } .hero-story_corner { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .section_hero-story { height: auto; }
+    .hero-story_stage { position: relative; }
+    .hero-story_canvas, .hero-story_mark, .hero-story_stripes, .hero-story_cell, .hero-story_rail { display: none; }
+    .hero-story_dot { animation: none; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const root = document.querySelector<HTMLElement>('[data-story]');
+  if (root && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const n = Number(root.dataset.frames);
+    const canvas = root.querySelector<HTMLCanvasElement>('[data-story-canvas]')!;
+    const ctx = canvas.getContext('2d')!;
+    const dir = innerWidth < 768 ? '/media/seq/letters-m/' : '/media/seq/letters/';
+    const imgs: HTMLImageElement[] = [];
+    const state = { f: 0 };
+    let drawn = -1;
+
+    const size = () => {
+      const r = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = canvas.clientWidth * r; canvas.height = canvas.clientHeight * r; drawn = -1; draw();
+    };
+    const draw = () => {
+      const i = Math.round(state.f);
+      let img = imgs[i];
+      for (let k = i; (!img || !img.complete || !img.naturalWidth) && k >= 0; k--) img = imgs[k];
+      if (!img || !img.naturalWidth || i === drawn) return;
+      const cw = canvas.width, ch = canvas.height, s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+      const w = img.naturalWidth * s, h = img.naturalHeight * s;
+      ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h); drawn = i;
+    };
+    // load frames after the page settles, first frame first
+    const load = () => {
+      for (let i = 0; i < n; i++) {
+        const im = new Image(); im.decoding = 'async';
+        im.src = `${dir}f${String(i).padStart(3, '0')}.jpg`;
+        im.onload = () => { if (Math.round(state.f) === i || drawn < 0) { drawn = -1; draw(); } };
+        imgs[i] = im;
+      }
+    };
+    if (document.readyState === 'complete') setTimeout(load, 300); else addEventListener('load', () => setTimeout(load, 300));
+    size(); addEventListener('resize', size);
+
+    const q = (s: string) => root.querySelector(s);
+    const rail = root.querySelectorAll('.hero-story_rail span');
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: root, start: 'top top', end: 'bottom bottom', scrub: 0.6,
+        onUpdate: (st) => rail.forEach((s, i) => s.classList.toggle('is-on', st.progress >= i / rail.length)),
+      },
+    });
+    tl.to(q('[data-story-ui]'), { opacity: 0, y: -40, duration: 0.08 }, 0.02)
+      .to(q('[data-story-scene]'), { scale: 1.12, duration: 0.14 }, 0)
+      .to(canvas, { opacity: 1, duration: 0.06 }, 0.08)
+      .to(state, { f: n - 1, duration: 0.56, onUpdate: draw }, 0.08)
+      .to(q('[data-story-mark]'), { opacity: 1, duration: 0.05 }, 0.64)
+      .fromTo(q('[data-story-logo]'), { scale: 1.15 }, { scale: 1, duration: 0.1, ease: 'power2.out' }, 0.64)
+      .to(q('[data-story-stamp]'), { scale: 1, duration: 0.06, ease: 'back.out(2.4)' }, 0.75)
+      .to(q('[data-story-logo]'), { filter: 'blur(14px)', opacity: 0.45, scale: 0.96, duration: 0.1 }, 0.86)
+      .to(q('[data-story-stamp]'), { opacity: 0, y: -20, duration: 0.06 }, 0.86)
+      .to(q('[data-story-stripes]'), { yPercent: -100, duration: 0.1, ease: 'power2.out' }, 0.88)
+      .to(q('[data-story-cell]'), { yPercent: -112, duration: 0.12, ease: 'power2.out' }, 0.88);
+  }
+</script>

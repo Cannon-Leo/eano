@@ -1,0 +1,72 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+const { current } = Astro.props as { current?: string };
+const links = [
+  { name: 'Solutions', href: '/solutions' },
+  { name: 'Products', href: '/products' },
+  { name: 'Platform', href: '/platform' },
+  { name: 'Company', href: '/company' },
+];
+---
+<header class="navbar_component" data-nav>
+  <div class="padding-global">
+    <div class="container-large navbar_container">
+      <a href="/" class="navbar_logo-link" aria-label="Eano home"><Logo height={18} /></a>
+      <button type="button" class="navbar_toggle" aria-expanded="false" aria-controls="navbar-menu" data-nav-toggle>
+        <span class="sr-only">Menu</span>
+        <span class="navbar_icon-open"><Icon name="menu" /></span>
+        <span class="navbar_icon-close"><Icon name="x" /></span>
+      </button>
+      <div class="navbar_menu-wrap" id="navbar-menu">
+        <nav class="navbar_menu" aria-label="Primary">
+          {links.map((l) => (
+            <a href={l.href} class="navbar_link" aria-current={current === l.name ? 'page' : undefined}>{l.name}</a>
+          ))}
+        </nav>
+        <a href="/company#contact" class="button is-navy is-small">Contact us<Icon name="arrow-up-right" /></a>
+      </div>
+    </div>
+  </div>
+</header>
+<style>
+  .navbar_component { position: sticky; top: 0; z-index: 50; background: rgba(243, 239, 230, 0.92); backdrop-filter: blur(10px); }
+  .navbar_container { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; padding: 0.625rem 0; }
+  .navbar_logo-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .navbar_menu-wrap { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex: 1; }
+  .navbar_menu { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; margin: 0 auto; }
+  .navbar_link { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-size: 0.875rem; text-decoration: none; transition: color var(--dur-hover-out) ease; }
+  .navbar_link::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--color-sand); transition: background-color var(--dur-hover-out) ease; }
+  .navbar_link[aria-current='page']::before { background: var(--color-amber); }
+  @media (hover: hover) and (pointer: fine) {
+    .navbar_link:hover { color: var(--color-amber-ink); transition-duration: var(--dur-hover-in); }
+    .navbar_link:hover::before { background: var(--color-amber); transition-duration: var(--dur-hover-in); }
+  }
+  .navbar_toggle { display: none; width: 2.75rem; height: 2.75rem; place-items: center; border: 0; border-radius: var(--radius-small); background: transparent; color: var(--color-navy); cursor: pointer; transition: transform var(--dur-press) var(--ease); }
+  .navbar_toggle:active { transform: scale(0.97); }
+  .navbar_icon-open, .navbar_icon-close { display: grid; place-items: center; }
+  .navbar_icon-close { display: none; }
+  @media (max-width: 767px) {
+    .navbar_toggle { display: grid; }
+    .navbar_menu-wrap { position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 1rem; padding: 0.5rem clamp(1.25rem, 4vw, 3.5rem) 1.5rem; background: var(--color-cream); border-bottom: 1px solid var(--color-sand); box-shadow: 0 16px 32px rgba(11, 27, 46, 0.08);
+      opacity: 0; transform: translateY(-6px); visibility: hidden; transition: opacity 120ms ease, transform 120ms var(--ease), visibility 0s 120ms; }
+    .navbar_menu { flex-direction: column; margin: 0; }
+    .navbar_link { font-size: 1.125rem; border-bottom: 1px solid var(--color-sand); min-height: 3.25rem; }
+    .navbar_menu-wrap .button { align-self: flex-start; }
+    [data-nav].is-open .navbar_menu-wrap { opacity: 1; transform: none; visibility: visible; transition: opacity 200ms var(--ease), transform 200ms var(--ease), visibility 0s; }
+    [data-nav].is-open .navbar_icon-open { display: none; }
+    [data-nav].is-open .navbar_icon-close { display: block; }
+  }
+  @media (prefers-reduced-motion: reduce) { .navbar_menu-wrap { transform: none !important; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-nav]').forEach((nav) => {
+    const btn = nav.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+    if (!btn) return;
+    const set = (open: boolean) => { nav.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', () => set(!nav.classList.contains('is-open')));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); btn.focus(); } });
+    nav.querySelectorAll('.navbar_menu-wrap a').forEach((a) => a.addEventListener('click', () => set(false)));
+    matchMedia('(min-width: 768px)').addEventListener('change', (m) => { if (m.matches) set(false); });
+  });
+</script>

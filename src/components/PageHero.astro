@@ -1,0 +1,24 @@
+---
+interface Props { eyebrow: string; title: string; sub: string; img?: string; alt?: string }
+const { eyebrow, title, sub, img, alt = '' } = Astro.props;
+---
+<section class="section_page-hero">
+  <div class="padding-global">
+    <div class="container-large page-hero_layout">
+      <div class="page-hero_text">
+        <p class="eyebrow">{eyebrow}</p>
+        <h1 class="heading-style-h1 page-hero_title">{title}</h1>
+        <p class="text-size-large text-color-secondary max-width-medium">{sub}</p>
+      </div>
+      {img && <div class="page-hero_media" data-reveal><img src={img} alt={alt} class="media-cover page-hero_img" /></div>}
+    </div>
+  </div>
+</section>
+<style>
+  .page-hero_layout { padding: 5rem 0 4rem; display: flex; flex-direction: column; gap: 3.5rem; }
+  .page-hero_text { display: flex; flex-direction: column; gap: 1.5rem; }
+  .page-hero_title { font-size: clamp(2.75rem, 6vw, 5.5rem); max-width: 14ch; }
+  .page-hero_media { position: relative; height: clamp(20rem, 50vw, 38rem); border-radius: var(--radius-large); overflow: hidden; }
+  .page-hero_img { animation: kenburns 24s ease-in-out infinite alternate; }
+  @keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.1) translate(-1.5%, -1%); } }
+</style>

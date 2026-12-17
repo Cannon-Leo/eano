@@ -1,0 +1,32 @@
+---
+import LoopVideo from './LoopVideo.astro';
+const lines = [
+  'One engineering team, from a single rooftop to a grid scale plant.',
+  'We size the system, supply the hardware, build it, and keep it running for its whole life.',
+  'Every Eano system reports to one place, so faults get found before they become outages.',
+];
+// one background per line: line 1 keeps the original panel close up, line 2 the Node on site, line 3 the Hub status ring
+const media = [{ video: 'loop-macro' }, { video: 'loop-node' }, { image: 'hubmacro' }];
+---
+<section class="section_statements" data-statements aria-label="What we do">
+  <div class="statements_media">
+    {media.map((m, i) => <div class="statements_layer" data-statement-media={i}>{m.video ? <LoopVideo name={m.video} /> : <img src={`/media/${m.image}.jpg`} alt="" loading="lazy" />}</div>)}
+  </div>
+  <div class="statements_shade"></div>
+  <div class="padding-global statements_wrap">
+    <div class="container-large">
+      {lines.map((l) => <p class="statements_line heading-style-h3" data-statement>{l}</p>)}
+    </div>
+  </div>
+</section>
+<style>
+  .section_statements { position: relative; height: 100svh; overflow: hidden; background: var(--color-navy); color: var(--color-cream); }
+  .statements_media, .statements_layer { position: absolute; inset: 0; }
+  .statements_layer :global(video), .statements_layer img { width: 100%; height: 100%; object-fit: cover; }
+  .statements_layer + .statements_layer { clip-path: inset(100% 0 0 0); }
+  .statements_shade { position: absolute; inset: 0; background: rgba(11, 27, 46, 0.45); }
+  .statements_wrap { position: absolute; inset: 0; display: flex; align-items: center; }
+  .statements_wrap .container-large { position: relative; min-height: 10rem; }
+  .statements_line { position: absolute; left: 0; top: 0; max-width: 24ch; font-weight: 300; }
+  @media (prefers-reduced-motion: reduce) { .statements_line { position: static; margin-bottom: 1.5rem; } .statements_layer + .statements_layer { display: none; } }
+</style>

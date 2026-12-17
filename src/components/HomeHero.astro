@@ -1,0 +1,50 @@
+---
+import LoopVideo from './LoopVideo.astro';
+import Icon from './Icon.astro';
+---
+<section class="section_home-hero">
+  <div class="home-hero_frame" data-expand>
+    <LoopVideo name="loop-hero" eager />
+    <div class="overlay-navy"></div>
+    <div class="padding-global home-hero_content-wrap">
+      <div class="container-large home-hero_content">
+        <div class="home-hero_text">
+          <h1 class="heading-style-h1 text-color-inverse">Power that stays on.</h1>
+          <p class="text-size-large home-hero_sub">Solar, storage and mini grids, designed, built and run by one engineering team.</p>
+        </div>
+        <form class="home-hero_finder" action="/solutions" role="search">
+          <label for="hero-find" class="sr-only">What do you need to power?</label>
+          <input id="hero-find" name="q" type="search" placeholder="What do you need to power?" class="home-hero_input" />
+          <button type="submit" class="home-hero_submit" aria-label="Find a solution"><Icon name="search" /></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .section_home-hero { position: relative; }
+  .home-hero_frame { position: relative; height: calc(100svh - 4rem); min-height: 38rem; overflow: hidden; clip-path: inset(1rem round 1.5rem); background: var(--color-navy); }
+  .home-hero_content-wrap { position: absolute; inset: auto 0 0 0; }
+  .home-hero_content { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem 3rem; flex-wrap: nowrap; }
+  .home-hero_text, .home-hero_finder { margin-bottom: 8rem; }
+  @media (max-width: 900px) {
+    .home-hero_content { flex-direction: column; align-items: flex-start; flex-wrap: wrap; }
+    .home-hero_text { margin-bottom: 0; }
+    .home-hero_finder { margin-bottom: 4rem; width: 100%; }
+  }
+  .home-hero_text { display: flex; flex-direction: column; gap: 1.5rem; max-width: 46rem; }
+  .home-hero_sub { color: #d8dde3; max-width: 36ch; }
+  .home-hero_finder { display: flex; align-items: center; width: min(100%, 22rem); background: rgba(243, 239, 230, 0.14); backdrop-filter: blur(14px); border: 1px solid rgba(243, 239, 230, 0.25); border-radius: var(--radius-small); }
+  .home-hero_input { flex: 1; min-width: 0; height: 3.25rem; padding: 0 1rem; background: transparent; border: 0; color: var(--color-cream); font: inherit; font-size: 0.875rem; }
+  .home-hero_input::placeholder { color: #c9d0d8; }
+  .home-hero_submit { width: 3.25rem; height: 3.25rem; display: grid; place-items: center; background: transparent; border: 0; color: var(--color-cream); cursor: pointer; transition: transform var(--dur-press) var(--ease); }
+  .home-hero_submit:active { transform: scale(0.97); }
+  .home-hero_finder { transition: border-color var(--dur-hover-out) ease; }
+  .home-hero_finder:focus-within { border-color: rgba(243, 239, 230, 0.6); }
+  @media (max-width: 767px) {
+    .home-hero_content { align-items: center; text-align: center; }
+    .home-hero_text { align-items: center; margin-inline: auto; }
+    .home-hero_finder { margin-inline: auto; }
+    .home-hero_text h1 { text-wrap: balance; }
+  }
+</style>

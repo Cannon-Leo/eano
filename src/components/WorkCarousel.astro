@@ -1,0 +1,60 @@
+---
+import { work } from '../data/content';
+import Icon from './Icon.astro';
+---
+<section class="section_work" data-carousel aria-roledescription="carousel" aria-label="Where our systems run">
+  <div class="padding-global padding-section-large">
+    <div class="container-large">
+      <div class="work_header" data-reveal>
+        <p class="eyebrow">Where it runs</p>
+        <h2 class="heading-style-h2 max-width-medium">Built for the sites that cannot go dark.</h2>
+      </div>
+      <div class="work_track" data-track>
+        {work.map((w, i) => (
+          <article class={`work_card ${i === 1 ? 'is-active' : ''}`} data-card>
+            <img src={w.img} alt="" loading="lazy" class="media-cover" />
+            <div class="work_shade"></div>
+            <div class="work_body">
+              <h3 class="heading-style-h4">{w.name}</h3>
+              <p class="text-size-small work_line">{w.line}</p>
+              <p class="text-size-tiny work_case">{w.case}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="work_controls">
+        <button type="button" class="work_btn" data-prev aria-label="Previous"><Icon name="arrow-left" /></button>
+        <button type="button" class="work_btn is-dark" data-next aria-label="Next"><Icon name="arrow-right" /></button>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .work_header { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 3rem; }
+  .work_track { display: flex; gap: 0.75rem; height: 30rem; }
+  .work_card { position: relative; flex: 0.55 1 0; min-width: 0; border-radius: var(--radius-medium); overflow: hidden; color: var(--color-cream); transition: flex 0.7s var(--ease-in-out); cursor: pointer; }
+  .work_card.is-active { flex: 4 1 0; }
+  .work_shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 27, 46, 0.55), rgba(11, 27, 46, 0.1) 45%, rgba(11, 27, 46, 0.6)); }
+  .work_body { position: absolute; inset: 1.75rem; display: flex; flex-direction: column; gap: 0.75rem; opacity: 0; transition: opacity 150ms ease; }
+  .work_card.is-active .work_body { transition: opacity 300ms var(--ease) 250ms; }
+  .work_card.is-active .work_body { opacity: 1; }
+  .work_line { max-width: 32ch; color: #e1e5ea; }
+  .work_case { margin-top: auto; }
+  .work_case { color: var(--color-amber); }
+  .work_controls { display: flex; justify-content: center; gap: 0.5rem; margin-top: 2rem; }
+  .work_btn { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border: 1px solid var(--color-sand); border-radius: var(--radius-small); background: transparent; color: var(--color-navy); cursor: pointer; transition: transform var(--dur-press) var(--ease), border-color var(--dur-hover-out) ease; }
+  .work_btn:active { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) { .work_btn:hover { border-color: var(--color-amber); transition-duration: var(--dur-hover-in); } }
+  .work_btn.is-dark { background: var(--color-navy); color: var(--color-cream); border-color: var(--color-navy); }
+  @media (max-width: 767px) { .work_track { height: 26rem; gap: 0.5rem; } .work_card { flex: 0.22 1 0; } .work_card.is-active { flex: 5 1 0; } .work_body { inset: 1.25rem; } .work_body .heading-style-h4 { font-size: 1.375rem; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-card]')];
+    let i = 1;
+    const go = (n: number) => { i = (n + cards.length) % cards.length; cards.forEach((c, k) => c.classList.toggle('is-active', k === i)); };
+    root.querySelector('[data-prev]')?.addEventListener('click', () => go(i - 1));
+    root.querySelector('[data-next]')?.addEventListener('click', () => go(i + 1));
+    cards.forEach((c, k) => c.addEventListener('click', () => go(k)));
+  });
+</script>

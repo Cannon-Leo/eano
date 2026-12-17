@@ -1,0 +1,43 @@
+---
+import Logo from './Logo.astro';
+const cols = [
+  { title: 'Solutions', links: [['Homes', '/solutions#homes'], ['Business', '/solutions#business'], ['Off grid', '/solutions#offgrid'], ['Utility', '/solutions#utility']] },
+  { title: 'Products', links: [['Eano Cell', '/products#cell'], ['Eano Hub', '/products#hub'], ['Eano Node', '/products#node'], ['Eano Console', '/platform']] },
+  { title: 'Company', links: [['About', '/company'], ['Careers', '/company#careers'], ['Contact', '/company#contact']] },
+];
+---
+<footer class="footer_component is-inverse">
+  <div class="padding-global">
+    <div class="container-large footer_container">
+      <div class="footer_top">
+        <div class="footer_brand">
+          <Logo height={30} variant="cream" />
+          <p class="text-size-small text-color-inverse-secondary max-width-small">Solar, storage and mini grids for homes, businesses, communities and the grid.</p>
+        </div>
+        <div class="footer_cols">
+          {cols.map((c) => (
+            <div class="footer_col">
+              <p class="footer_col-title">{c.title}</p>
+              {c.links.map(([n, h]) => <a href={h} class="footer_link">{n}</a>)}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="footer_bottom text-size-small text-color-inverse-secondary">
+        <p>© {new Date().getFullYear()} Eano. Esimerkkikatu 12, 00100 Helsinki</p>
+        <p>Business ID 1234567-8</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<style>
+  .footer_container { padding: 5.5rem 0 2.25rem; display: flex; flex-direction: column; gap: 5rem; }
+  .footer_top { display: flex; justify-content: space-between; gap: 3rem; flex-wrap: wrap; }
+  .footer_brand { display: flex; flex-direction: column; gap: 1.25rem; }
+  .footer_cols { display: flex; gap: 3rem 4.5rem; flex-wrap: wrap; }
+  .footer_col { display: flex; flex-direction: column; gap: 0.25rem; min-width: 8.75rem; }
+  .footer_col-title { font-size: 0.75rem; font-weight: 500; color: var(--color-mist); margin-bottom: 0.75rem; }
+  .footer_link { font-size: 0.9375rem; min-height: 2.75rem; display: inline-flex; align-items: center; text-decoration: none; transition: color var(--dur-hover-out) ease; }
+  @media (hover: hover) and (pointer: fine) { .footer_link:hover { color: var(--color-amber); transition-duration: var(--dur-hover-in); } }
+  .footer_bottom { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--color-line-dark); padding-top: 1.5rem; }
+</style>

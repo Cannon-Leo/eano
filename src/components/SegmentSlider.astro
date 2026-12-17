@@ -1,0 +1,63 @@
+---
+import { segments } from '../data/content';
+---
+<section class="section_slider is-inverse" data-slider aria-roledescription="carousel" aria-label="Where Eano works">
+  <div class="padding-global padding-section-large">
+    <div class="container-large slider_layout">
+      <div class="slider_text">
+        {segments.map((s, i) => (
+          <div class="slider_slide" data-slide hidden={i !== 0} aria-label={`${i + 1} of ${segments.length}`}>
+            <h2 class="heading-style-h2">{s.title}</h2>
+            <p class="text-color-inverse-secondary max-width-small">{s.body}</p>
+          </div>
+        ))}
+        <p class="slider_count" aria-live="polite"><span data-current>1</span><span class="slider_total">/{segments.length}</span></p>
+      </div>
+      <div class="slider_media">
+        {segments.map((s, i) => <img src={s.img} alt={s.alt} class={`slider_img ${i === 0 ? 'is-active' : ''}`} data-slide-img loading="lazy" />)}
+      </div>
+      <div class="slider_controls" role="group" aria-label="Choose a solution">
+        {segments.map((s, i) => (
+          <button type="button" class="slider_dot" data-goto={i} aria-label={s.name} aria-pressed={i === 0 ? 'true' : 'false'}></button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .slider_layout { display: grid; grid-template-columns: 1fr 1fr 1.5rem; gap: 3rem; align-items: stretch; min-height: 34rem; }
+  .slider_text { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+  .slider_slide { display: flex; flex-direction: column; gap: 2rem; }
+  .slider_slide[hidden] { display: none; }
+  .slider_count { font-family: var(--font-heading); font-size: clamp(3.5rem, 7vw, 6rem); font-weight: 300; line-height: 1; }
+  .slider_total { color: #6a86a2; }
+  .slider_media { position: relative; border-radius: var(--radius-medium); overflow: hidden; min-height: 26rem; }
+  .slider_img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity 0.8s var(--ease-in-out), transform 1.6s var(--ease); }
+  .slider_img.is-active { opacity: 1; transform: scale(1); }
+  .slider_controls { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.5rem; }
+  .slider_dot { width: 1.5rem; height: 2.75rem; border: 0; padding: 0; background: transparent; cursor: pointer; position: relative; transition: transform var(--dur-press) var(--ease); }
+  .slider_dot:active { transform: scale(0.97); }
+  .slider_dot::after { content: ''; position: absolute; left: 50%; top: 50%; width: 3px; height: 1.25rem; transform: translate(-50%, -50%); background: var(--color-line-dark); border-radius: 2px; transform-origin: center; transition: background-color 200ms ease, height 200ms var(--ease); }
+  .slider_dot[aria-pressed='true']::after { background: var(--color-cream); height: 2.25rem; }
+  @media (max-width: 900px) { .slider_layout { grid-template-columns: 1fr; } .slider_controls { flex-direction: row; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-slider]').forEach((root) => {
+    const slides = root.querySelectorAll<HTMLElement>('[data-slide]');
+    const imgs = root.querySelectorAll<HTMLElement>('[data-slide-img]');
+    const dots = root.querySelectorAll<HTMLButtonElement>('[data-goto]');
+    const cur = root.querySelector('[data-current]');
+    let i = 0, timer: number | undefined;
+    const go = (n: number) => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => (s.hidden = k !== i));
+      imgs.forEach((m, k) => m.classList.toggle('is-active', k === i));
+      dots.forEach((d, k) => d.setAttribute('aria-pressed', String(k === i)));
+      if (cur) cur.textContent = String(i + 1);
+    };
+    dots.forEach((d) => d.addEventListener('click', () => { go(Number(d.dataset.goto)); stop(); }));
+    const stop = () => { if (timer) clearInterval(timer); };
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setInterval(() => go(i + 1), 6000);
+    root.addEventListener('focusin', stop);
+  });
+</script>

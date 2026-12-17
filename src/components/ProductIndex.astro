@@ -1,0 +1,49 @@
+---
+import { index } from '../data/content';
+import Icon from './Icon.astro';
+---
+<section class="section_index">
+  <div class="padding-global padding-section-large">
+    <div class="container-large">
+      <div class="index_header" data-reveal>
+        <p class="eyebrow">Products and solutions</p>
+        <h2 class="heading-style-h2 max-width-medium">Everything Eano makes and does, in one list.</h2>
+      </div>
+      <div class="index_list" data-index>
+        <div class="index_card" data-index-card aria-hidden="true"><img src="" alt="" /></div>
+        {index.map((r) => (
+          <a href={r.href} class="index_row" data-index-row data-img={r.img}>
+            <span class="index_num">{r.num}</span>
+            <span class="index_name">{r.name}</span>
+            <span class="index_kind">{r.kind}</span>
+            <span class="index_line">{r.line}</span>
+            <Icon name="arrow-up-right" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .index_header { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 3.5rem; }
+  .index_list { position: relative; border-top: 1px solid var(--color-sand); }
+  .index_row { display: grid; grid-template-columns: 3rem 1.2fr 1.4fr 1.8fr 1.5rem; align-items: center; gap: 1rem; min-height: 4.5rem; padding: 0 1rem; border-bottom: 1px solid var(--color-sand); text-decoration: none; transition: background-color var(--dur-hover-out) ease, color var(--dur-hover-out) ease; }
+  .index_row:focus-visible { background: var(--color-navy); color: var(--color-cream); }
+  .index_row:active { background: var(--color-navy-2); }
+  @media (hover: hover) and (pointer: fine) { .index_row:hover { background: var(--color-navy); color: var(--color-cream); transition-duration: var(--dur-hover-in); } }
+  .index_num { font-size: 0.75rem; color: var(--color-stone); }
+  .index_name { font-family: var(--font-heading); font-size: 1.375rem; letter-spacing: -0.015em; }
+  .index_kind, .index_line { font-size: 0.9375rem; color: var(--color-stone); }
+  .index_row:focus-visible .index_kind, .index_row:focus-visible .index_line, .index_row:focus-visible .index_num { color: var(--color-mist); }
+  @media (hover: hover) and (pointer: fine) { .index_row:hover .index_kind, .index_row:hover .index_line, .index_row:hover .index_num { color: var(--color-mist); } }
+  .index_row :global(svg) { transition: transform var(--dur-hover-out) var(--ease); }
+  @media (hover: hover) and (pointer: fine) { .index_row:hover :global(svg) { transform: translate(3px, -3px); transition-duration: var(--dur-hover-in); } }
+  .index_card { position: absolute; left: 0; top: 0; z-index: 2; width: 13rem; aspect-ratio: 4 / 5; border-radius: var(--radius-small); overflow: hidden; pointer-events: none; opacity: 0; scale: 0.96; transition: opacity 150ms ease, scale 150ms var(--ease); box-shadow: 0 1px 2px rgba(11, 27, 46, 0.12), 0 1.5rem 3rem rgba(11, 27, 46, 0.3); }
+  .index_card.is-active { opacity: 1; scale: 1; transition-duration: 220ms; }
+  .index_card img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 767px) {
+    .index_row { grid-template-columns: 2rem 1fr 1.5rem; padding: 0.75rem 0.5rem; }
+    .index_kind, .index_line { display: none; }
+    .index_card { display: none; }
+  }
+</style>

@@ -1,0 +1,88 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+const values = [
+  ['Engineering first', 'Every proposal is written by an engineer, with the assumptions shown.'],
+  ['Own the outcome', 'We design, build and operate, so the system is our problem for its whole life.'],
+  ['Plain numbers', 'No inflated savings claims. We show the range and what moves it.'],
+];
+const segs = ['Home', 'Business', 'Off grid', 'Utility'];
+---
+<Layout title="Company | Eano" current="Company">
+  <PageHero eyebrow="Company" title="Engineers who stay after the install." sub="Eano is an alternative energy company. Our story, team and track record go here once Eano supplies them." img="/media/utility.jpg" alt="Aerial view of a solar plant at dusk" />
+  <section class="padding-global padding-section-medium">
+    <div class="container-large about_layout">
+      <p class="eyebrow">About</p>
+      <div class="about_text">
+        <p class="heading-style-h3">Eano started in Helsinki in 2021, when four power engineers decided businesses should not run on diesel by default. The first system was a 40 kWp rooftop on a cold store in Vantaa.</p>
+        <p class="text-color-secondary">Headquartered in Helsinki, Finland. Working across Finland, from Uusimaa to Lapland, with a team of 85 engineers and technicians.</p>
+      </div>
+    </div>
+    <div class="container-large values_grid">
+      {values.map(([t, d]) => <div class="values_item" data-reveal><h3 class="heading-style-h5">{t}</h3><p class="text-size-small text-color-secondary">{d}</p></div>)}
+    </div>
+  </section>
+  <section id="careers" class="is-inverse padding-global padding-section-medium">
+    <div class="container-large careers_layout">
+      <div class="careers_text"><p class="eyebrow">Careers</p><h2 class="heading-style-h3">Build the systems, then keep them running.</h2></div>
+      <a href="#careers" class="button is-secondary">See open roles<Icon name="arrow-up-right" /></a>
+    </div>
+  </section>
+  <section id="contact" class="padding-global padding-section-large">
+    <div class="container-large contact_layout">
+      <div class="contact_text">
+        <p class="eyebrow">Contact</p>
+        <h2 class="heading-style-h2">Talk to an engineer.</h2>
+        <p class="text-color-secondary">Tell us about the site and what it needs to power. We reply within two working days.</p>
+        <ul class="contact_list">
+          <li><Icon name="mail" /><a href="mailto:hello@eano.example">hello@eano.example</a></li>
+          <li><Icon name="phone" />+358 9 000 0000</li>
+          <li><Icon name="map-pin" />Esimerkkikatu 12, 00100 Helsinki</li>
+        </ul>
+      </div>
+      <form class="contact_form" aria-label="Project enquiry">
+        <fieldset class="contact_fieldset">
+          <legend class="text-size-small text-color-secondary">What are you powering?</legend>
+          <div class="contact_chips">{segs.map((v) => <label class="contact_chip"><input type="radio" name="segment" value={v} />{v}</label>)}</div>
+        </fieldset>
+        <div class="contact_grid">
+          <div class="contact_field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required /></div>
+          <div class="contact_field"><label for="org">Organisation</label><input id="org" name="org" autocomplete="organization" /></div>
+          <div class="contact_field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+          <div class="contact_field"><label for="loc">Site location</label><input id="loc" name="location" /></div>
+        </div>
+        <div class="contact_field"><label for="msg">What should we know?</label><textarea id="msg" name="message" rows="5"></textarea></div>
+        <button type="submit" class="button is-accent">Send enquiry<Icon name="arrow-right" /></button>
+      </form>
+    </div>
+  </section>
+</Layout>
+<style>
+  .about_layout { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; }
+  .about_text { display: flex; flex-direction: column; gap: 1.5rem; }
+  .values_grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem; margin-top: 5rem; }
+  .values_item { border-top: 1px solid var(--color-sand); padding-top: 1.75rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .careers_layout { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .careers_text { display: flex; flex-direction: column; gap: 1.25rem; }
+  .contact_layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem; }
+  .contact_text { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact_list { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-direction: column; gap: 0.875rem; }
+  .contact_list li { display: flex; gap: 0.75rem; align-items: center; min-height: 2.75rem; }
+  .contact_list a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .contact_list :global(svg) { color: var(--color-amber-ink); }
+  .contact_form { background: var(--color-paper); border: 1px solid var(--color-sand); border-radius: var(--radius-large); padding: 2.25rem; display: flex; flex-direction: column; gap: 1.25rem; }
+  .contact_fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+  .contact_chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .contact_chip { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--color-sand); border-radius: var(--radius-pill); font-size: 0.875rem; cursor: pointer; transition: border-color var(--dur-hover-out) ease, transform var(--dur-press) var(--ease); }
+  .contact_chip:active { transform: scale(0.97); }
+  .contact_chip:has(input:checked) { border-color: var(--color-navy); }
+  @media (hover: hover) and (pointer: fine) { .contact_chip:hover { border-color: var(--color-amber); transition-duration: var(--dur-hover-in); } }
+  .contact_chip input { accent-color: var(--color-navy); }
+  .contact_grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
+  .contact_field { display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.8125rem; color: var(--color-stone); }
+  .contact_field input, .contact_field textarea { min-height: 3.25rem; padding: 0.75rem 1rem; background: var(--color-cream); border: 1px solid var(--color-sand); border-radius: var(--radius-small); font: inherit; font-size: 0.9375rem; color: var(--color-navy); transition: border-color var(--dur-hover-out) ease, box-shadow var(--dur-hover-out) ease; }
+  .contact_field input:focus, .contact_field textarea:focus { outline: none; border-color: var(--color-navy); box-shadow: 0 0 0 3px rgba(232, 154, 44, 0.35); }
+  .contact_form .button { align-self: flex-start; }
+  @media (max-width: 900px) { .about_layout, .contact_layout { grid-template-columns: 1fr; } }
+</style>

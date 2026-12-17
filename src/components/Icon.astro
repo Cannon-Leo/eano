@@ -1,0 +1,10 @@
+---
+// Lucide icons (ISC licence), stored locally in src/icons
+interface Props { name: string; class?: string; label?: string; strokeWidth?: number }
+const { name, class: className = 'icon-1x1-small', label, strokeWidth = 1.5 } = Astro.props;
+const icons = import.meta.glob('../icons/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const raw = icons[`../icons/${name}.svg`];
+if (!raw) throw new Error(`Icon not found: ${name}`);
+const inner = raw.slice(raw.indexOf('>', raw.indexOf('<svg')) + 1, raw.lastIndexOf('</svg>'));
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={strokeWidth} stroke-linecap="round" stroke-linejoin="round" class={className} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} set:html={inner} />

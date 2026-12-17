@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+---
+<section class="section_cta">
+  <div class="padding-global padding-section-large">
+    <div class="container-large cta_layout">
+      <div class="cta_text" data-reveal>
+        <p class="eyebrow">Start here</p>
+        <h2 class="heading-style-h2">Tell us what you need to keep powered.</h2>
+        <p class="text-color-secondary max-width-medium">Share a recent electricity bill or a rough load list. An engineer replies with a first sizing, not a sales script.</p>
+        <div class="button-group">
+          <a href="/company#contact" class="button is-accent">Talk to an engineer<Icon name="arrow-right" /></a>
+          <a href="/solutions" class="button is-secondary">Browse solutions<Icon name="arrow-up-right" /></a>
+        </div>
+      </div>
+      <div class="cta_media"><img src="/media/cell.jpg" alt="The Eano Cell wall battery, its amber light strip glowing" loading="lazy" class="media-cover" /></div>
+    </div>
+  </div>
+</section>
+<style>
+  .cta_layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center; }
+  .cta_text { display: flex; flex-direction: column; gap: 1.75rem; }
+  .cta_media { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius-large); overflow: hidden; }
+  @media (max-width: 900px) { .cta_layout { grid-template-columns: 1fr; } }
+</style>

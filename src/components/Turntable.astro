@@ -1,0 +1,20 @@
+---
+// A product as a real 3D model: drag with the mouse (or a finger) to turn it in any direction.
+// The still render shows until the model has loaded, and stays if WebGL is unavailable.
+interface Props { name: string; alt: string; class?: string }
+const { name, alt, class: className = '' } = Astro.props;
+const model = name.replace('tt-', '');
+---
+<figure class={`turntable_component ${className}`} data-model={`/media/models/${model}.glb`} data-model-view={model}>
+  <img src={`/media/${name}.jpg`} alt="" class="turntable_poster" loading="lazy" />
+  <canvas class="turntable_canvas" tabindex="0" role="img" aria-label={`${alt}. Drag, or use the arrow keys, to turn it.`}></canvas>
+</figure>
+<style>
+  .turntable_component { position: relative; margin: 0; background: var(--color-navy); border-radius: var(--radius-large); overflow: hidden; aspect-ratio: 1 / 1; }
+  .turntable_poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 400ms var(--ease); }
+  .turntable_canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; cursor: grab; touch-action: pan-y; transition: opacity 400ms var(--ease); }
+  .turntable_canvas:active { cursor: grabbing; }
+  .turntable_canvas:focus-visible { outline: 2px solid var(--color-amber); outline-offset: -4px; }
+  .turntable_component.is-live .turntable_canvas { opacity: 1; }
+  .turntable_component.is-live .turntable_poster { opacity: 0; }
+</style>

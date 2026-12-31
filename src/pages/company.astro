@@ -20,7 +20,7 @@ const segs = ['Home', 'Business', 'Off grid', 'Utility'];
       </div>
     </div>
     <div class="container-large values_grid">
-      {values.map(([t, d]) => <div class="values_item" data-reveal><h3 class="heading-style-h5">{t}</h3><p class="text-size-small text-color-secondary">{d}</p></div>)}
+      {values.map(([t, d]) => <div class="values_item" data-reveal><h2 class="heading-style-h5">{t}</h2><p class="text-size-small text-color-secondary">{d}</p></div>)}
     </div>
   </section>
   <section id="careers" class="is-inverse padding-global padding-section-medium">
@@ -73,6 +73,7 @@ const segs = ['Home', 'Business', 'Off grid', 'Utility'];
   .contact_list :global(svg) { color: var(--color-amber-ink); }
   .contact_form { background: var(--color-paper); border: 1px solid var(--color-sand); border-radius: var(--radius-large); padding: 2.25rem; display: flex; flex-direction: column; gap: 1.25rem; }
   .contact_fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+  .contact_fieldset legend { padding: 0; }
   .contact_chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .contact_chip { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--color-sand); border-radius: var(--radius-pill); font-size: 0.875rem; cursor: pointer; transition: border-color var(--dur-hover-out) ease, transform var(--dur-press) var(--ease); }
   .contact_chip:active { transform: scale(0.97); }

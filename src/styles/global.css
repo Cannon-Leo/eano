@@ -15,7 +15,7 @@
   --color-navy-2: #13283f;     /* surface inverse raised */
   --color-line-dark: #26405a;  /* border inverse */
   --color-stone: #5a6470;      /* text secondary on light, 5.2:1 */
-  --color-mist: #a3b0be;       /* text secondary on dark, 7.9:1 */
+  --color-mist: #aebdd2;       /* text secondary on dark, navy tinted, 9.1:1 on navy, 7.9:1 on navy-2 */
   --color-amber: #e89a2c;      /* accent: fills, marks, focus */
   --color-amber-ink: #94560b;  /* accent text on light, 5.1:1 */
 
@@ -45,6 +45,11 @@ a { color: inherit; }
 h1, h2, h3, h4, h5, h6 { margin: 0; font-family: var(--font-heading); font-weight: 400; letter-spacing: -0.025em; line-height: 1.08; }
 p { margin: 0; }
 :focus-visible { outline: 2px solid var(--color-amber); outline-offset: 3px; }
+::selection { background: var(--color-amber); color: var(--color-navy); }
+html { caret-color: var(--color-amber); accent-color: var(--color-amber); }
+h1, h2, h3, h4, h5, h6, [class*='heading-style-'] { text-wrap: balance; }
+p, li, blockquote { text-wrap: pretty; }
+.console-card_val, .spec_table td { font-variant-numeric: tabular-nums; }
 
 /* Client-First structure */
 .page-wrapper { overflow-x: clip; }

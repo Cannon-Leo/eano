@@ -10,7 +10,7 @@ import Icon from './Icon.astro';
         <h2 class="heading-style-h2 max-width-medium">Everything Eano makes and does, in one list.</h2>
       </div>
       <div class="index_list" data-index>
-        <div class="index_card" data-index-card aria-hidden="true"><img src="" alt="" /></div>
+        <div class="index_card" data-index-card aria-hidden="true"><img src={index[0].img} alt="" loading="lazy" decoding="async" /></div>
         {index.map((r) => (
           <a href={r.href} class="index_row" data-index-row data-img={r.img}>
             <span class="index_num">{r.num}</span>

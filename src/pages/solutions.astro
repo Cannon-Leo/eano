@@ -5,10 +5,10 @@ import Icon from '../components/Icon.astro';
 import { segments } from '../data/content';
 ---
 <Layout title="Solutions | Eano" current="Solutions">
-  <PageHero eyebrow="Solutions" title="Solar and storage at every scale." sub="The same engineering team works across homes, businesses, off grid sites and utility plants. Pick where you are starting from." img="/media/hero.jpg" alt="Solar field at sunset" />
+  <PageHero title="Solar and storage at every scale." sub="The same engineering team works across homes, businesses, off grid sites and utility plants. Pick where you are starting from." img="/media/hero.jpg" alt="Solar field at sunset" />
   <nav class="padding-global" aria-label="Solutions on this page">
     <div class="container-large sol-index">
-      {segments.map((s) => <a href={`#${s.id}`} class="sol-index_link"><span class="text-size-tiny text-color-accent">{s.num}</span>{s.name}<Icon name="arrow-down-right" /></a>)}
+      {segments.map((s) => <a href={`#${s.id}`} class="sol-index_link">{s.name}<Icon name="arrow-down-right" /></a>)}
     </div>
   </nav>
   {segments.map((s, k) => (
@@ -17,7 +17,6 @@ import { segments } from '../data/content';
         <div class={`container-large solution_layout ${k % 2 ? 'is-flipped' : ''}`}>
           <div class="solution_media" data-reveal><img src={s.img} alt={s.alt} loading="lazy" class="media-cover" /></div>
           <div class="solution_text">
-            <p class="eyebrow">{s.num} · {s.name}</p>
             <h2 class="heading-style-h3">{s.title}</h2>
             <p class={k % 2 ? 'text-color-inverse-secondary' : 'text-color-secondary'}>{s.body}</p>
             <ul class="solution_points">{s.points.map(([ic, t]) => <li><Icon name={ic} />{t}</li>)}</ul>
@@ -35,10 +34,11 @@ import { segments } from '../data/content';
   .sol-index_link :global(svg) { transition: transform var(--dur-hover-out) var(--ease); }
   @media (hover: hover) and (pointer: fine) { .sol-index_link:hover { color: var(--color-amber-ink); transition-duration: var(--dur-hover-in); } .sol-index_link:hover :global(svg) { transform: translate(3px, 3px); transition-duration: var(--dur-hover-in); } }
   .sol-index_link :global(svg) { margin-left: auto; }
-  .solution_layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4.5rem; align-items: center; }
+  .solution_layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4.5rem; align-items: start; }
   .solution_layout.is-flipped .solution_media { order: 2; }
   .solution_media { position: relative; aspect-ratio: 16 / 11; border-radius: var(--radius-large); overflow: hidden; }
   .solution_text { display: flex; flex-direction: column; gap: 1.5rem; }
+  .solution_text > :first-child { margin-top: calc((1em - 1lh) / 2); }
   .solution_points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.875rem; font-size: 0.9375rem; }
   .solution_points li { display: flex; gap: 0.75rem; align-items: flex-start; }
   .solution_points :global(svg) { color: var(--color-amber); margin-top: 0.25rem; }

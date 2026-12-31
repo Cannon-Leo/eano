@@ -1,12 +1,11 @@
 ---
-interface Props { eyebrow: string; title: string; sub: string; img?: string; alt?: string }
-const { eyebrow, title, sub, img, alt = '' } = Astro.props;
+interface Props { title: string; sub: string; img?: string; alt?: string }
+const { title, sub, img, alt = '' } = Astro.props;
 ---
 <section class="section_page-hero">
   <div class="padding-global">
     <div class="container-large page-hero_layout">
       <div class="page-hero_text">
-        <p class="eyebrow">{eyebrow}</p>
         <h1 class="heading-style-h1 page-hero_title">{title}</h1>
         <p class="text-size-large text-color-secondary max-width-medium">{sub}</p>
       </div>

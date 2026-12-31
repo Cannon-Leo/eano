@@ -31,6 +31,9 @@ function mount(fig: HTMLElement) {
 
   const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 200);
   const controls = new OrbitControls(camera, canvas);
+  // OrbitControls sets touch-action none inline, which traps page scroll on phones.
+  // Hand vertical swipes back to the page; sideways drags still turn the model.
+  canvas.style.touchAction = 'pan-y';
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.rotateSpeed = 0.8;

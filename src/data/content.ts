@@ -42,17 +42,17 @@ export const work = [
 ];
 
 export const products = [
-  { id: 'cell', name: 'Eano Cell', kind: 'Wall mounted battery', series: '01 · Battery', still: '/media/cell.jpg', tt: 'tt-cell',
+  { id: 'cell', name: 'Eano Cell', kind: 'Wall mounted battery', series: 'Battery', still: '/media/cell.jpg', tt: 'tt-cell',
     line: 'Backup for the circuits you choose.',
     body: 'A slim battery for homes and small businesses. Stack units for more capacity; the amber strip shows state of charge at a glance.',
     statement: 'The Cell sits quietly on a wall for years. The only thing it asks of you is to glance at the amber strip.',
     specs: [['Usable capacity', '10.2 kWh per unit'], ['Continuous power', '5 kW'], ['Chemistry', 'LiFePO4'], ['Warranty', '10 years'], ['Mounting', 'Wall or floor']] },
-  { id: 'hub', name: 'Eano Hub', kind: 'Hybrid inverter and site controller', series: '02 · Controller', still: '/media/hubmacro.jpg', tt: 'tt-hub',
+  { id: 'hub', name: 'Eano Hub', kind: 'Hybrid inverter and site controller', series: 'Controller', still: '/media/hubmacro.jpg', tt: 'tt-hub',
     line: 'The brain of every Eano system.',
     body: 'It converts solar and battery power, manages the grid and generator, and reports every reading to Eano Console.',
     statement: 'Every decision about where power comes from and where it goes is made here, many times a second.',
     specs: [['Rated output', '8 kW'], ['Solar inputs', '2 MPPT'], ['Phases', 'Single or three'], ['Connectivity', 'Wi‑Fi, Ethernet, 4G'], ['Warranty', '10 years']] },
-  { id: 'node', name: 'Eano Node', kind: 'Containerised mini grid', series: '03 · Mini grid', still: '/media/node.jpg', tt: 'tt-node',
+  { id: 'node', name: 'Eano Node', kind: 'Containerised mini grid', series: 'Mini grid', still: '/media/node.jpg', tt: 'tt-node',
     line: 'A power station that arrives on a truck.',
     body: 'Solar, storage, inverters and controls in a 20 foot container, factory tested and shipped ready to connect.',
     statement: 'Built and tested in the factory, so the site work is a foundation, a crane and a connection.',

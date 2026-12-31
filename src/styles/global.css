@@ -85,9 +85,6 @@ p, li, blockquote { text-wrap: pretty; }
 .max-width-medium { max-width: 48ch; }
 .max-width-large { max-width: 60ch; }
 
-.eyebrow { display: inline-flex; align-items: center; gap: 0.625rem; font-family: var(--font-body); font-weight: 500; font-size: 0.8125rem; letter-spacing: 0; color: var(--color-stone); }
-.eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--color-amber); }
-.is-inverse .eyebrow { color: var(--color-mist); }
 .placeholder { color: var(--color-amber-ink); }
 .is-inverse .placeholder { color: var(--color-amber); }
 

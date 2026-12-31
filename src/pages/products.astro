@@ -14,9 +14,9 @@ import { products } from '../data/content';
           <div class="container-large product-hero_layout">
             <div class="product-hero_text">
               <img src={p.still} alt="" class="product-hero_thumb" loading="lazy" />
-              <p class="eyebrow">{p.series}</p>
               <Title class="heading-style-h1 product-hero_title">{p.name}</Title>
               <p class="text-size-large text-color-secondary">{p.line}</p>
+              <p class="text-size-small text-color-secondary">{p.series}</p>
             </div>
             <Turntable name={p.tt} alt={`${p.name}, rotating 3D render`} class="product-hero_tt" />
           </div>
@@ -33,7 +33,7 @@ import { products } from '../data/content';
         <div class="padding-global padding-section-medium">
           <div class="container-large product-specs_layout">
             <div class="product-specs_text">
-              <p class="eyebrow">{p.kind}</p>
+              <h2 class="heading-style-h5">{p.kind}</h2>
               <p class="text-color-secondary max-width-medium">{p.body}</p>
               <div class="button-group"><a href="/company#contact" class="button is-navy">Request the datasheet<Icon name="download" /></a></div>
             </div>
